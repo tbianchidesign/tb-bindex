@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About – TB B.INDEX</title>
+  <meta name="description" content="Tommaso Bianchi’s books and magazines index">
+  <!-- Anteprima quando si condivide il link. Se cambia l'indirizzo del sito, va cambiato anche qui -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TB B.INDEX">
+  <meta property="og:title" content="TB B.INDEX">
+  <meta property="og:description" content="Tommaso Bianchi’s books and magazines index">
+  <meta property="og:image" content="https://tbianchidesign.github.io/tb-bindex/img/anteprima.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/icona-iphone.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="About">
+  <main class="about">
+    <section>
+      <h1 class="etichetta">Tommaso Bianchi’s books and magazines index</h1>
+      <div class="paragrafi">
+        <p>TB B.INDEX nasce durante la pausa invernale del terzo anno del corso di laurea in Design dell’Università degli Studi della Repubblica di San Marino, per riempire il vuoto lasciatomi dalla mancanza di un progetto costante, che di solito caratterizza l’interezza del mio tempo. Mi è sempre piaciuto organizzare e tenere sott’occhio le informazioni e, avendo difficoltà a raccogliere tutti i miei libri in un unico posto, ho deciso di crearmelo.</p>
+        <p>L’obiettivo dell’INDEX quindi è raccogliere in modo filtrabile tutto ciò che ho letto negli ultimi anni, il mio archivio storico e ciò che voglio leggere.</p>
+        <p>In fondo alla pagina ci sono anche le statistiche di lettura, anno per anno.</p>
+      </div>
+      <!-- Foto tolte per ora. Per rimetterle: togli questo commento e scrivi le didascalie
+      <figure class="f1"><div class="riquadro"><img src="foto/about-1.webp" alt="descrizione" loading="lazy"></div><figcaption class="sinistra">Didascalia</figcaption></figure>
+      <figure class="f2"><div class="riquadro"><img src="foto/about-2.webp" alt="descrizione" loading="lazy"></div><figcaption class="sinistra">Didascalia</figcaption></figure>
+      -->
+    </section>
+    <section>
+      <h2 class="etichetta">L’archivio storico</h2>
+      <div class="paragrafi">
+        <p>Dal 2022 ho la passione di girare per mercatini dell’usato ovunque mi trovi. Nel corso degli anni ho raccolto una buona quantità di artefatti stampati tra la metà del XIX secolo e gli anni ’90 del secolo scorso.</p>
+        <p>TB B.INDEX è l’occasione perfetta per catalogare e fotografare i giornali e le riviste che sto collezionando.</p>
+      </div>
+      <figure class="f3"><div class="riquadro"><img src="foto/about-3.webp" alt="Dodici pezzi dell’archivio su due file, in scala reale tra loro: riviste, dispense, romanzi Urania, un catalogo Moto Guzzi e una cartolina" loading="lazy"></div><figcaption class="destra">Dodici pezzi dell’archivio in scala</figcaption></figure>
+      <figure class="f4"><div class="riquadro"><picture><source media="(min-width: 1024px)" srcset="foto/about-4.webp"><img src="foto/about-4-telefono.webp" alt="Riviste, giornali, romanzi Urania e una cartolina dell’archivio sparsi e sovrapposti" loading="lazy"></picture></div><figcaption class="sinistra">Riviste, giornali e romanzi dal XIX secolo alla fine degli anni ’90</figcaption></figure>
+    </section>
+    <section>
+      <h2 class="etichetta">Statistiche</h2>
+      <div class="paragrafi"><p>Quanti libri e riviste ho letto, anno per anno. In blu, l’anno record.</p></div>
+      <div id="grafico" class="grafico" role="list" aria-label="Libri e riviste letti per anno"></div>
+    </section>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/comune.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>

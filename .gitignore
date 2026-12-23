@@ -1,0 +1,9 @@
+# Cartelle di lavoro: restano solo sul computer
+scansioni/
+immagini operative claude/
+
+# File di sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

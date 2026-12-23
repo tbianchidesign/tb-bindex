@@ -1,0 +1,40 @@
+TB b.index
+==========
+
+APRIRLO SUL COMPUTER
+1. Apri la cartella "tb-bindex" in VS Code.
+2. Clicca "Go Live" in basso a destra (estensione Live Server).
+3. Il sito si apre nel browser e legge il foglio Google. Serve internet.
+
+COSA C'È DENTRO
+index.html      lista e griglia dei libri
+archive.html    archivio storico
+wishlist.html   libri da comprare
+about.html      testi, foto e statistiche
+libro.html      pagina di ogni libro
+404.html        pagina non trovata
+css/style.css   tutta la grafica
+js/config.js    impostazioni: link del foglio, contatti, categorie
+foto/           qui vanno le foto
+img/            favicon, icona iPhone, anteprima
+
+METTERE LE FOTO
+1. Copia il file nella cartella "foto" (es. slow-fronte.jpg).
+2. Nel foglio, nella riga del libro, scrivi solo il nome del file:
+   Copertina             slow-fronte.jpg
+   Foto retro copertina  slow-retro.jpg
+   Foto doppia pagina    slow-doppia.jpg
+Maiuscole e minuscole devono essere identiche. Va bene anche un link https.
+Per le foto di About c'è la spiegazione dentro about.html.
+
+DOVE FINISCE OGNI RIGA DEL FOGLIO
+Stato "Da comprare"         -> Wishlist
+Archivio storico "Sì"       -> Archive
+tutto il resto              -> Index
+
+DA SAPERE
+- Il numero (#001) è la posizione della riga nel foglio: aggiungi sempre in
+  fondo, non riordinare e non cancellare righe quando il sito è online.
+- Una modifica al foglio può metterci circa 5 minuti ad arrivare al sito.
+- Non rinominare le colonne del foglio.
+- Portfolio: scrivi l'indirizzo in js/config.js, alla voce Portfolio.
