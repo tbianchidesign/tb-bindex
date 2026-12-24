@@ -1,40 +1,328 @@
-TB b.index
-==========
+TB B.INDEX - GUIDA COMPLETA
+===========================
+Sito:    https://tbianchidesign.github.io/tb-bindex/
+Codice:  https://github.com/tbianchidesign/tb-bindex
 
-APRIRLO SUL COMPUTER
-1. Apri la cartella "tb-bindex" in VS Code.
-2. Clicca "Go Live" in basso a destra (estensione Live Server).
-3. Il sito si apre nel browser e legge il foglio Google. Serve internet.
+INDICE
+ 1. In breve: aggiungere un pezzo
+ 2. Scansione
+ 3. Ritaglio e raddrizzamento
+ 4. Dimensioni, formato e qualità
+ 5. Nomi dei file
+ 6. Mettere le foto online (GitHub Desktop)
+ 7. Inserire i dati (Modulo o foglio)
+ 8. Tutte le colonne del foglio
+ 9. Dove finisce ogni riga
+10. Correggere, sostituire, togliere
+11. Se qualcosa non funziona
+12. Provare il sito sul computer
+13. Cosa c'è nella cartella
+14. Regole da non dimenticare
 
-COSA C'È DENTRO
-index.html      lista e griglia dei libri
-archive.html    archivio storico
-wishlist.html   libri da comprare
-about.html      testi, foto e statistiche
-libro.html      pagina di ogni libro
-404.html        pagina non trovata
-css/style.css   tutta la grafica
-js/config.js    impostazioni: link del foglio, contatti, categorie
-foto/           qui vanno le foto
-img/            favicon, icona iPhone, anteprima
 
-METTERE LE FOTO
-1. Copia il file nella cartella "foto" (es. slow-fronte.jpg).
-2. Nel foglio, nella riga del libro, scrivi solo il nome del file:
-   Copertina             slow-fronte.jpg
-   Foto retro copertina  slow-retro.jpg
-   Foto doppia pagina    slow-doppia.jpg
-Maiuscole e minuscole devono essere identiche. Va bene anche un link https.
-Per le foto di About c'è la spiegazione dentro about.html.
+1. IN BREVE: AGGIUNGERE UN PEZZO
+--------------------------------
+[ ] Scansiona fronte e retro (e una doppia pagina, se vuoi)
+[ ] Ritaglia, raddrizza, esporta in .webp
+[ ] Dai i nomi giusti e copia i file nella cartella "foto"
+[ ] GitHub Desktop: Summary > Commit > Push origin
+[ ] Inserisci i dati con il Modulo o direttamente nel foglio
+[ ] Aspetta circa 5 minuti e controlla il sito, anche da telefono
 
-DOVE FINISCE OGNI RIGA DEL FOGLIO
+Prima le foto, poi i dati: al contrario, per qualche minuto il sito
+mostrerebbe il pezzo senza copertina.
+
+
+2. SCANSIONE
+------------
+Risoluzione   300 dpi per libri, riviste e giornali
+              600 dpi per cartoline e pezzi più piccoli di 14 cm
+Colore        a colori, 24 bit, anche per le copertine in bianco e nero
+Formato       JPEG alla qualità massima, oppure PNG o TIFF
+Da spegnere   ritaglio automatico, miglioramento colore, nitidezza,
+              rimozione sfondo, "documento/testo"
+
+- Pulisci il vetro: polvere e capelli si vedono molto sul bianco.
+- Lascia almeno 1 cm di sfondo su tutti i lati.
+- Lo sfondo deve staccare dalla copertina: foglio scuro dietro alle
+  copertine chiare, foglio chiaro dietro a quelle scure.
+- Il pezzo può essere un po' storto, ma non deve uscire dal vetro.
+- Premi bene i libri spessi: vicino alla costa l'immagine si scurisce.
+- Doppia pagina: se non entra intera, scansiona le due pagine
+  separate e uniscile dopo.
+- Conserva gli originali in "scansioni": non vanno online.
+
+
+3. RITAGLIO E RADDRIZZAMENTO
+----------------------------
+Il metodo migliore è il ritaglio prospettico sui 4 angoli (Photoshop:
+"Taglierina prospettica"; Photopea, gratuito nel browser, ha uno
+strumento equivalente).
+
+1. Ruota l'immagine nel verso giusto.
+2. Metti i 4 punti sui 4 angoli della copertina.
+3. Porta ogni lato circa 2-5 px DENTRO il bordo: non deve restare
+   nemmeno un filo di sfondo o di ombra dello scanner.
+4. Conferma. La copertina deve risultare dritta e riempire tutta
+   l'immagine, senza margini.
+5. Ingrandisci al 200% e controlla i 4 lati e i 4 angoli.
+
+Cosa TENERE: macchie, pieghe, graffi, etichette, segni d'uso.
+Cosa TOGLIERE: polvere, peli e sporco dello scanner.
+Cosa NON aggiungere: ombre, cornici, bordi bianchi. L'ombra la mette
+il sito da solo e segue il contorno dell'immagine.
+Colori: lasciali come sono. Se la scansione è spenta, correggi poco e
+allo stesso modo su fronte e retro.
+
+Carta antica o bordi irregolari (giornali, cartoline, dispense)
+  Non tagliare dritto: scontorna seguendo la carta e lascia lo sfondo
+  TRASPARENTE. Così si vedono strappi e angoli consumati, e l'ombra li
+  segue. Esporta in .webp o .png: il .jpg non ha la trasparenza.
+
+Angoli arrotondati
+  Se l'arrotondamento si nota, scontornalo e lascialo trasparente.
+
+Doppia pagina
+  Raddrizza le due pagine una alla volta, portale alla stessa altezza
+  e affiancale senza spazio in mezzo. Controlla la piega: non deve
+  restare una striscia dell'altra pagina.
+
+
+4. DIMENSIONI, FORMATO E QUALITÀ
+--------------------------------
+                     DIMENSIONE                QUALITÀ   PESO
+Fronte               lato lungo 1600 px        80-85     max 500 KB
+Retro                lato lungo 1600 px        80-85     max 500 KB
+Doppia pagina        larghezza 2000 px         80-85     max 700 KB
+Wishlist (fronte)    lato lungo 800-1600 px    80-90     max 300 KB
+
+Formato      .webp (consigliato). Vanno bene anche .jpg e .png, ma a
+             parità di qualità pesano di più.
+Colore       profilo sRGB, 8 bit. Mai CMYK.
+Proporzioni  quelle vere del pezzo: non deformare e non forzare un
+             formato fisso. Il sito si adatta da solo.
+DPI          per il sito non contano, contano solo i pixel.
+Ingrandire   se l'originale è più piccolo, lascialo com'è:
+             ingrandirlo non aggiunge dettaglio.
+
+Con che cosa esportare
+- Squoosh (https://squoosh.app): gratuito, nel browser. Trascina
+  l'immagine, attiva "Resize", scegli WebP, Quality 83, scarica.
+- Photoshop: ridimensiona, poi "Salva una copia" > WebP, con perdita,
+  qualità 83.
+
+Se il file pesa troppo, scendi con la qualità fino a 75 prima di
+ridurre le dimensioni.
+
+
+5. NOMI DEI FILE
+----------------
+titolo-fronte.webp
+titolo-retro.webp
+titolo-doppia.webp
+
+- Tutto minuscolo.
+- Trattini al posto degli spazi.
+- Niente accenti, apostrofi, punti, # o altri simboli.
+- Riviste: titolo e numero.
+
+Il rifiuto degli dèi     ->  il-rifiuto-degli-dei-fronte.webp
+L'arte della vittoria    ->  l-arte-della-vittoria-fronte.webp
+Domus #1105              ->  domus-1105-fronte.webp
+
+Il nome nel foglio deve essere IDENTICO, compresa l'estensione. Sul
+computer "Domus-1105.webp" e "domus-1105.webp" sono la stessa cosa,
+online no.
+Per non sbagliare: Windows deve mostrare le estensioni (Esplora file >
+Visualizza > Mostra > Estensioni nomi file).
+
+
+6. METTERE LE FOTO ONLINE (GITHUB DESKTOP)
+------------------------------------------
+1. Copia i file nella cartella "foto" del sito.
+2. Apri GitHub Desktop: a sinistra, in "Changes", ci sono i file nuovi.
+3. Controlla che siano solo quelli che ti aspetti.
+4. In basso scrivi il "Summary", per esempio "Aggiunte 5 riviste". È
+   obbligatorio: se è vuoto, il pulsante Commit resta bloccato.
+5. Clicca "Commit to main".
+6. In alto clicca "Push origin". SENZA QUESTO NON VA ONLINE NIENTE.
+7. Quando torna la scritta "Fetch origin" il caricamento è finito.
+   Aspetta 1-2 minuti (a volte fino a 10).
+
+Per controllare una foto, aprila direttamente:
+https://tbianchidesign.github.io/tb-bindex/foto/NOME-DEL-FILE.webp
+
+Quando serve GitHub: file nuovi o cambiati (foto, testi di About,
+grafica, portfolio.pdf).
+Quando NON serve: tutto quello che cambi nel foglio.
+
+
+7. INSERIRE I DATI (MODULO O FOGLIO)
+------------------------------------
+Con il Modulo
+  Compila i campi e scrivi i nomi delle foto. Se nel Modulo manca un
+  campo, aggiungilo dopo nel foglio.
+  Attenzione: alcune righe sono state incollate a mano, quindi la
+  risposta potrebbe non finire in fondo. Dopo l'invio controlla dov'è
+  la riga: i numeri del sito seguono l'ordine delle righe.
+
+Direttamente nel foglio
+  Scrivi nella prima riga vuota in fondo. Per il sito è uguale.
+  Nella colonna A metti data e ora, es. 24/12/2026 18.00.00: il sito
+  la usa per "Aggiornato in data..." in fondo alle pagine.
+
+La modifica arriva sul sito in circa 5 minuti.
+
+
+8. TUTTE LE COLONNE DEL FOGLIO
+------------------------------
+A  Informazioni cronologiche  data e ora di inserimento
+B  Titolo                     L'UNICO OBBLIGATORIO. Riviste: Domus #1105
+C  Tipologia                  Libro / Rivista / Giornale / Cartolina
+D  Stato                      Letto / Da leggere / Da comprare
+E  Autore                     più autori separati da virgola
+F  Editore
+G  Anno                       es. 2026
+H  Categoria                  una o più, separate da virgola
+I  ISBN                       con o senza trattini
+J  Numero pagine              solo il numero
+K  Lingua                     es. Italiano, Inglese
+L  Prezzo                     con il punto: 25.00 (non appare sul sito)
+M  Link                       deve iniziare con https://
+N  Copertina                  nome del file del fronte
+O  Rating                     da 1 a 5. Se non c'è, lascia vuoto
+P  Consigliato                Sì, oppure vuoto
+Q  Note                       testo libero
+R  Data lettura               gg/mm/aaaa. Se sai solo il mese: 01/10/2026
+S  Luogo di origine           Archive: Milano, Italia
+T  Archivio storico           Sì, oppure vuoto
+U  In evidenza                Sì = più grande in Archive, su computer
+V  Foto retro copertina       nome del file del retro
+W  Foto doppia pagina         nome del file della doppia
+
+- Un campo vuoto non crea problemi: sul sito semplicemente non appare.
+- La data di lettura si vede solo nell'Index, come mese e anno.
+- "Rivista" aggiunge "mag" accanto al numero nella lista.
+- Il link della pagina nasce dal titolo: se cambi il titolo cambia
+  anche il link, e quelli già condivisi smettono di funzionare.
+
+Categorie in uso
+  Abbigliamento, Architettura, Arte, Attualità, Autobiografia,
+  Automotive, Biografia, Business & Management, Filosofia, Fotografia,
+  Graphic design, Interior design, Materiali, Metodi di produzione,
+  Narrativa, Product design, Psicologia, Scrittura, Semiotica,
+  Sociologia, Sostenibilità, Storia, Tecnologia, Altro
+Scrivile sempre uguali. Una categoria nuova compare da sola nel filtro.
+
+
+9. DOVE FINISCE OGNI RIGA
+-------------------------
 Stato "Da comprare"         -> Wishlist
 Archivio storico "Sì"       -> Archive
 tutto il resto              -> Index
 
-DA SAPERE
-- Il numero (#001) è la posizione della riga nel foglio: aggiungi sempre in
-  fondo, non riordinare e non cancellare righe quando il sito è online.
-- Una modifica al foglio può metterci circa 5 minuti ad arrivare al sito.
-- Non rinominare le colonne del foglio.
-- Portfolio: scrivi l'indirizzo in js/config.js, alla voce Portfolio.
+Cosa serve per ognuno
+  Index      fronte e retro; doppia pagina facoltativa
+  Wishlist   solo il fronte. Quando compri il libro cambia lo Stato e
+             sostituisci la foto con la tua scansione
+  Archive    fronte e retro, luogo di origine, tipologia corretta
+
+
+10. CORREGGERE, SOSTITUIRE, TOGLIERE
+------------------------------------
+Correggere un dato
+  Cambia la cella nel foglio. Fine.
+
+Sostituire una foto
+  Metti in "foto" il file nuovo con lo stesso nome, poi Commit e Push.
+  Se vedi ancora la vecchia, aspetta 10 minuti e ricarica con Ctrl+F5.
+
+Togliere un pezzo
+  Se cancelli la riga, i numeri di quelli dopo scalano di uno.
+
+Annullare un errore
+  Foglio: File > Cronologia delle versioni.
+  File: GitHub Desktop > History > tasto destro sul commit > "Revert
+  changes in commit", poi Push origin.
+
+Aggiornare il portfolio
+  Sostituisci "portfolio.pdf" tenendo lo stesso nome, poi Commit e
+  Push.
+
+Cambiare contatti o categorie fisse
+  Apri js/config.js, cambia solo il testo tra virgolette, salva, poi
+  Commit e Push.
+
+
+11. SE QUALCOSA NON FUNZIONA
+----------------------------
+La copertina non si vede
+  1. Hai fatto "Push origin", non solo Commit?
+  2. Il nome nel foglio è identico al file? Maiuscole, trattini,
+     estensione, nessuno spazio alla fine?
+  3. Apri l'indirizzo diretto della foto (punto 6). Se dà errore 404,
+     il file non è online o ha un altro nome.
+
+Il pezzo non compare
+  1. Aspetta 5 minuti e ricarica.
+  2. C'è il titolo?
+  3. Guarda in Wishlist e in Archive: dipende da Stato e Archivio
+     storico.
+
+Non compare più niente
+  Controlla che la riga 1 del foglio non sia cambiata e che il foglio
+  sia ancora pubblicato (File > Condividi > Pubblica sul web).
+
+"Commit" non si clicca
+  Manca il Summary, oppure non ci sono file cambiati.
+
+I dati incollati finiscono tutti in una colonna
+  Ctrl+Z, poi copia il testo da Blocco note e incolla di nuovo.
+
+Una data o un prezzo è sbagliato
+  Data: gg/mm/aaaa. Prezzo: con il punto, come testo.
+
+
+12. PROVARE IL SITO SUL COMPUTER
+--------------------------------
+1. Apri la cartella "tb-bindex" in VS Code.
+2. Clicca "Go Live" in basso a destra (estensione Live Server).
+3. Il sito si apre nel browser e legge il foglio Google. Serve internet.
+Utile per vedere una modifica prima del Push.
+
+
+13. COSA C'È NELLA CARTELLA
+---------------------------
+index.html      griglia e lista dei libri
+archive.html    archivio storico
+wishlist.html   libri da comprare
+about.html      testi, foto e statistiche (la spiegazione per le foto
+                di About è dentro il file)
+libro.html      pagina di ogni pezzo
+404.html        pagina non trovata
+css/style.css   tutta la grafica
+js/config.js    impostazioni: link del foglio, contatti, categorie
+js/ (altri)     funzionamento del sito
+foto/           tutte le foto. I file "about-..." servono alla pagina
+                About: non cancellarli
+font/           caratteri IBM Plex
+img/            favicon, icona iPhone, anteprima per i link
+portfolio.pdf   il portfolio aperto dal menu in fondo
+.nojekyll, .gitignore   servono a GitHub: non toccarli
+
+Restano solo sul computer, non vanno online:
+scansioni/                  scansioni originali
+immagini operative claude/  immagini di lavorazione
+
+
+14. REGOLE DA NON DIMENTICARE
+-----------------------------
+- Aggiungi sempre in fondo. Non riordinare e non cancellare righe: il
+  numero (#001) è la posizione della riga nella sua sezione.
+- Non rinominare le colonne e non spostare la riga 1.
+- Non rinominare le foto già online senza aggiornare il foglio.
+- Non togliere la pubblicazione del foglio sul web.
+- Il foglio pubblicato e questa cartella sono PUBBLICI: non metterci
+  niente di privato. Vale anche per le note e per questo file.
+- Le cartelle "scansioni" e "immagini operative claude" non hanno una
+  copia online: fanne una ogni tanto su un disco o su Drive.
