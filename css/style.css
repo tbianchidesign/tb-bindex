@@ -356,7 +356,7 @@ figcaption::after { content: " ↑"; }
   .f1 .riquadro { grid-column: 5 / 9; aspect-ratio: 650 / 338; }   .f1 figcaption { grid-column: 3 / 5; }
   .f2 .riquadro { grid-column: 6 / 9; aspect-ratio: 482.5 / 338; } .f2 figcaption { grid-column: 4 / 6; }
   .f3 .riquadro { grid-column: 1 / 4; aspect-ratio: 482.5 / 338; } .f3 figcaption { grid-column: 4 / 6; }
-  .f4 .riquadro { grid-column: 4 / 9; aspect-ratio: 817.5 / 439; } .f4 figcaption { grid-column: 2 / 4; }
+  .f4 .riquadro { grid-column: 1 / 6; aspect-ratio: 817.5 / 439; } .f4 figcaption { grid-column: 6 / 8; }
   .grafico { min-height: 516px; }
   .grafico.pieno { --passi: max(8, var(--anni)); height: 516px; column-gap: calc(160px / var(--passi)); }
 }

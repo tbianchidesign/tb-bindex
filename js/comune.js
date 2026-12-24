@@ -101,6 +101,42 @@ function leggiData(t) {
 const linkSicuro = t => (/^https?:\/\//i.test(t) ? t : "");
 const foto = t => !t ? "" : linkSicuro(t) || CONFIG.cartellaFoto + t.split("/").map(encodeURIComponent).join("/");
 
+// ── Ordine cronologico ────────────────────────
+// I numeri della stessa testata stanno vicini, dal più vecchio al più recente (anno, poi numero).
+// Le testate si seguono in base al loro numero più vecchio. La testata è il titolo prima di "#" o di una cifra:
+// "Urania #078" e "Urania #096" → "urania". Chi non ha l'anno va in fondo
+const TIPI = [["Libro", "Libri"], ["Rivista", "Riviste"], ["Giornale", "Giornali"], ["Cartolina", "Cartoline"]];
+const testata = l => semplice(l.titolo).split(/\s*#|\s+\d/)[0];
+const annoDi = l => +(l.anno.match(/\d{4}/) || [9999])[0];
+const numeroDi = l => +(l.titolo.match(/(?:#|\s)(\d+)/) || [0, 0])[1];
+
+function cronologico(elenco) {
+  const prima = new Map(), posto = new Map();
+  elenco.forEach(l => {
+    const t = testata(l);
+    prima.set(t, Math.min(prima.get(t) ?? 9999, annoDi(l)));
+    if (!posto.has(t)) posto.set(t, posto.size);
+  });
+  return [...elenco].sort((a, b) => {
+    const x = testata(a), y = testata(b);
+    return prima.get(x) - prima.get(y) || posto.get(x) - posto.get(y) || annoDi(a) - annoDi(b) || numeroDi(a) - numeroDi(b);
+  });
+}
+
+// Riordina sul posto: le riviste dell'index occupano gli stessi posti di prima, i libri non si muovono
+function ordinaPerData(libri) {
+  const rimetti = (scelti, ordinati) => {
+    const posti = libri.flatMap((l, i) => (scelti.includes(l) ? i : []));
+    posti.forEach((p, i) => (libri[p] = ordinati[i]));
+  };
+  const riviste = libri.filter(l => l.sezione === "index" && semplice(l.tipo) === "rivista");
+  rimetti(riviste, cronologico(riviste));
+  // Archivio: come nella pagina, prima i libri, poi riviste, giornali e cartoline
+  const storici = libri.filter(l => l.sezione === "archive");
+  const tipo = l => (TIPI.findIndex(([t]) => semplice(t) === semplice(l.tipo)) + 1) || 99;
+  rimetti(storici, cronologico(storici).sort((a, b) => tipo(a) - tipo(b)));
+}
+
 function preparaDati(testo) {
   const [testa = [], ...righe] = leggiCSV(testo.replace(/^\ufeff/, ""));
   const nomi = testa.map(semplice);
@@ -129,7 +165,9 @@ function preparaDati(testo) {
     };
   });
 
-  // Ogni sezione ha la sua numerazione, senza buchi, nell'ordine delle righe del foglio
+  // Riviste e archivio vanno in ordine cronologico, il resto segue le righe del foglio.
+  // La numerazione si fa dopo, così ogni sezione è senza buchi
+  ordinaPerData(libri);
   const conta = {};
   libri.forEach(l => (l.numero = zeri(conta[l.sezione] = (conta[l.sezione] || 0) + 1, 3)));
 

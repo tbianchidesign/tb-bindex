@@ -32,7 +32,6 @@ avvia((tutti, main) => {
 
   // Archive: una sezione per tipo. Se un tipo non ha elementi, la sezione non compare
   const storici = tutti.filter(l => l.sezione === "archive");
-  const TIPI = [["Libro", "Libri"], ["Rivista", "Riviste"], ["Giornale", "Giornali"], ["Cartolina", "Cartoline"]];
   main.innerHTML = '<h1 class="nascosto">Archivio storico</h1>' + TIPI.map(([tipo, nome]) => {
     const suoi = storici.filter(l => semplice(l.tipo) === semplice(tipo));
     if (!suoi.length) return "";
