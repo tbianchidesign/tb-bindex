@@ -214,6 +214,9 @@ Categorie in uso
   Sociologia, Sostenibilità, Storia, Tecnologia, Altro
 Scrivile sempre uguali. Una categoria nuova compare da sola nel filtro.
 
+Nel filtro ci sono anche "Da leggere" e "Letti": seguono la colonna Stato.
+Si trovano anche scrivendo "da leggere" o "letti" nella ricerca.
+
 
 9. DOVE FINISCE OGNI RIGA
 -------------------------

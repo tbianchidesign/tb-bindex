@@ -142,6 +142,8 @@ u { text-decoration: underline; text-underline-offset: .14em; }
 /* ── Index: filtro ── */
 .filtro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); padding-bottom: 4px; }
 .voce { display: flex; gap: 8px; height: 44px; align-items: flex-start; }
+/* gli stati stanno su una riga loro, i temi ripartono da capo */
+[data-stato] + [data-tema] { grid-column-start: 1; }
 .voce span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .voce:disabled { color: var(--grigio); }
 .voce[aria-pressed="true"] { color: var(--blu); }

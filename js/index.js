@@ -2,15 +2,22 @@
 
 avvia((tutti, main) => {
   const libri = tutti.filter(l => l.sezione === "index");
+  // Stati nel filtro: chiave nell'indirizzo, valore nel foglio, nome mostrato e parole che la ricerca riconosce
+  const STATI = [
+    { id: "da-leggere", nel: "da leggere", nome: "Da leggere", parole: ["da leggere", "leggere", "non letti", "non letto"] },
+    { id: "letti", nel: "letto", nome: "Letti", parole: ["letti", "letto"] },
+  ];
+  const haStato = (l, id) => !id || semplice(l.stato) === STATI.find(x => x.id === id).nel;
   const numero = l => l.numero + (semplice(l.tipo) === "rivista" ? " mag" : "");
 
   // Lo stato sta nell'indirizzo: così "indietro" e i link condivisi funzionano
   const q = new URLSearchParams(location.search);
-  // Il sito si apre sulla griglia. La lista ha ?vista=lista; un link con ricerca, tema o ordine apre la lista
-  const conRicerca = p => ["cerca", "tema", "ordine"].some(c => p.has(c));
+  // Il sito si apre sulla griglia. La lista ha ?vista=lista; un link con ricerca, stato, tema o ordine apre la lista
+  const conRicerca = p => ["cerca", "stato", "tema", "ordine"].some(c => p.has(c));
   const s = {
     griglia: q.has("vista") ? q.get("vista") !== "lista" : !conRicerca(q),
     cerca: q.get("cerca") || "",
+    stato: STATI.some(x => x.id === q.get("stato")) ? q.get("stato") : "",
     temi: q.getAll("tema"),
     ordine: ["az", "za", "titolo-az", "titolo-za", "numero-za"].includes(q.get("ordine")) ? q.get("ordine") : "",
     filtro: false,       // pannello del filtro aperto
@@ -19,6 +26,7 @@ avvia((tutti, main) => {
   function salva() {
     const p = new URLSearchParams();
     if (s.cerca) p.set("cerca", s.cerca);
+    if (s.stato) p.set("stato", s.stato);
     s.temi.forEach(t => p.append("tema", t));
     if (s.ordine) p.set("ordine", s.ordine);
     if (!s.griglia) p.set("vista", "lista");
@@ -41,7 +49,7 @@ avvia((tutti, main) => {
       <button class="switch" type="button" role="switch" aria-label="Vista a griglia"><span>Lista</span><i></i><span>Griglia</span></button>
       <button class="filtra" type="button" aria-expanded="false" aria-controls="filtro"></button>
     </div>
-    <div id="filtro" class="filtro" role="group" aria-label="Filtra per tema"></div>
+    <div id="filtro" class="filtro" role="group" aria-label="Filtra per stato e tema"></div>
     <div id="risultati"></div>
     <p class="nascosto" role="status" id="annuncio"></p>`;
   const barra = $(".barra"), campo = $("#cerca"), risultati = $("#risultati"), pannello = $("#filtro");
@@ -53,8 +61,13 @@ avvia((tutti, main) => {
   const inParole = t => semplice(t).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   function trovati() {
     const parole = inParole(s.cerca);
-    const lista = libri.filter(l => conTemi(l, s.temi) &&
+    let lista = libri.filter(l => haStato(l, s.stato) && conTemi(l, s.temi) &&
       parole.every(p => inParole(l.titolo + " " + l.autore).some(x => x.startsWith(p))));
+    // "da leggere" e "letti" mostrano i libri con quello stato. Mentre si scrive basta l'inizio,
+    // ma solo se nessun titolo o autore corrisponde
+    const frase = parole.join(" ");
+    const stato = frase.length > 2 && STATI.find(x => x.parole.some(p => p === frase || !lista.length && p.startsWith(frase)));
+    if (stato) lista = libri.filter(l => haStato(l, stato.id));
     if (!s.ordine) return lista;
     if (s.ordine === "numero-za") return lista.reverse();
     const verso = s.ordine.endsWith("za") ? -1 : 1;
@@ -69,6 +82,12 @@ avvia((tutti, main) => {
     const tutte = new Set([...CONFIG.categorie, ...libri.flatMap(l => l.temi)]);
     return [...tutte].sort((a, b) => (a === "Altro") - (b === "Altro") || a.localeCompare(b, "it"));
   }
+
+  // Filtri accesi, per scriverli sopra i risultati
+  const accesi = () => [...STATI.filter(x => x.id === s.stato).map(x => x.nome), ...s.temi];
+  const etichetta = () => (s.stato ? "Filtro" : "Tema");
+  const temaAttivo = () => accesi().length && !s.filtro
+    ? `<button type="button" class="tema-attivo" data-apri><span>${etichetta()}</span><b>${esc(accesi().join(", "))}</b></button>` : "";
 
   // ── Disegno ──
   // Ordini possibili: "" = per numero, poi autore (az, za), titolo e numero al contrario.
@@ -86,15 +105,15 @@ avvia((tutti, main) => {
   const ordinabile = (colonna, classe, testo) =>
     `<button type="button" class="${classe}${attiva(colonna) ? " attivo" : ""}" data-ordina="${colonna}" data-freccia="${freccia(prossimo(colonna))}">${testo}${segno(colonna)}</button>`;
   function lista(trovati) {
-    const temi = esc(s.temi.join(", ")), blu = c => (attiva(c) ? ' class="attivo"' : "");
+    const attivi = esc(accesi().join(", ")), blu = c => (attiva(c) ? ' class="attivo"' : "");
     return `
-    ${s.temi.length && !s.filtro ? `<button type="button" class="tema-attivo" data-apri><span>Tema</span><b>${temi}</b></button>` : ""}
+    ${temaAttivo()}
     <div class="intestazione colonne">
       ${ordinabile("numero", "num", `# (${zeri(trovati.length, 3)})`)}
       ${ordinabile("titolo", "tit", "Titolo")}
       ${ordinabile("autore", "aut", "Autore")}
       <button type="button" class="tit-aut" data-ordina="autore"><b${blu("titolo")}>Titolo${segno("titolo")}</b> e <b${blu("autore")}>autore${segno("autore")}</b></button>
-      <span class="tema">Tema${s.temi.length ? `: <b>${temi}</b>` : ""}</span>
+      <span class="tema">${etichetta()}${attivi ? `: <b>${attivi}</b>` : ""}</span>
       <span class="anno">Anno</span>
     </div>
     <ul class="lista">${trovati.map(l => `
@@ -127,23 +146,24 @@ avvia((tutti, main) => {
     mescolati.filter(l => trovati.includes(l)).forEach((l, i) => colonne[i % n].push(`
       <a class="copertina" href="libro.html?l=${l.id}" aria-label="${esc(l.titolo)}">${immagine(l.copertina)}
         <span class="dati-hover"><span>${numero(l)}</span><span>${esc(l.titolo)}</span><span>${esc(l.autore)}</span></span></a>`));
-    return `${s.temi.length && !s.filtro ? `<button type="button" class="tema-attivo" data-apri><span>Tema</span><b>${esc(s.temi.join(", "))}</b></button>` : ""}
+    return `${temaAttivo()}
     <div class="muro">${colonne.map(c => `<div>${c.join("")}</div>`).join("")}</div>`;
   }
   function filtro() {
-    pannello.innerHTML = categorie().map(c => {
-      const attiva = s.temi.includes(c);
-      const n = libri.filter(l => conTemi(l, [...s.temi, c])).length;
-      return `<button type="button" class="voce" data-tema="${esc(c)}" title="${esc(c)}" aria-pressed="${attiva}"${n || attiva ? "" : " disabled"}>
-        <span>${esc(c)}</span><i>(${zeri(n, 2)})</i>${attiva ? "<i>(X)</i>" : ""}</button>`;
-    }).join("");
+    const voce = (dato, nome, attiva, n) =>
+      `<button type="button" class="voce" ${dato} title="${esc(nome)}" aria-pressed="${attiva}"${n || attiva ? "" : " disabled"}>
+        <span>${esc(nome)}</span><i>(${zeri(n, 2)})</i>${attiva ? "<i>(X)</i>" : ""}</button>`;
+    pannello.innerHTML = STATI.map(x => voce(`data-stato="${x.id}"`, x.nome, s.stato === x.id,
+        libri.filter(l => haStato(l, x.id) && conTemi(l, s.temi)).length)).join("") +
+      categorie().map(c => voce(`data-tema="${esc(c)}"`, c, s.temi.includes(c),
+        libri.filter(l => haStato(l, s.stato) && conTemi(l, [...s.temi, c])).length)).join("");
   }
   const ICONA_FILTRO = '<svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M1.25.62h12.5a.63.63 0 0 1 .63.63v2.24a.63.63 0 0 1-.19.44L9.38 8.75v5a.63.63 0 0 1-.63.63h-2.5a.63.63 0 0 1-.63-.63v-5L.8 3.93a.63.63 0 0 1-.18-.44V1.25a.63.63 0 0 1 .63-.63z"/></svg>';
 
   function disegna() {
     salva();
     nascondiAnteprima();
-    const cercando = !!s.cerca.trim(), n = s.temi.length ? ` (${s.temi.length})` : "";
+    const cercando = !!s.cerca.trim(), n = accesi().length ? ` (${accesi().length})` : "";
     barra.classList.toggle("in-griglia", s.griglia);
     barra.classList.toggle("cercando", cercando);
     barra.classList.toggle("campo-aperto", s.campo);
@@ -170,7 +190,7 @@ avvia((tutti, main) => {
   function azzeraRicerca() { s.cerca = campo.value = ""; s.campo = false; disegna(); }
   campo.addEventListener("input", () => {
     s.cerca = campo.value;
-    if (s.cerca.trim()) { s.temi = []; s.filtro = false; }
+    if (s.cerca.trim()) { s.stato = ""; s.temi = []; s.filtro = false; }
     disegna();
   });
   campo.addEventListener("keydown", e => {
@@ -182,11 +202,18 @@ avvia((tutti, main) => {
   $(".switch").addEventListener("click", () => { s.griglia = !s.griglia; disegna(); });
   $(".filtra").addEventListener("click", () => { s.filtro = !s.filtro; disegna(); });
   pannello.addEventListener("click", e => {
+    const st = e.target.closest("[data-stato]");
+    if (st) {
+      const id = st.dataset.stato;
+      s.stato = s.stato === id ? "" : id;
+      disegna();
+      return $(`[data-stato="${id}"]`, pannello).focus({ preventScroll: true });
+    }
     const v = e.target.closest("[data-tema]"); if (!v) return;
     const t = v.dataset.tema;
     s.temi = s.temi.includes(t) ? s.temi.filter(x => x !== t) : [...s.temi, t];
     disegna();
-    $$(".voce").find(b => b.dataset.tema === t)?.focus({ preventScroll: true });
+    $$("[data-tema]", pannello).find(b => b.dataset.tema === t)?.focus({ preventScroll: true });
   });
   risultati.addEventListener("click", e => {
     const testa = e.target.closest("[data-ordina]");
